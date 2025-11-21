@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="app-wrapper">
+        <div class="app-card">
+            <header class="app-header">
+                <h1>Expense Tracker</h1>
+            </header>
+
+            <section class="section">
+                <h2 class="section-title">Add Expense</h2>
+                <form id="expenseForm" class="expense-form">
+                    <div class="form-group">
+                        <label for="dateInput">Date</label>
+                        <input type="date" id="dateInput" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descriptionInput">Description</label>
+                        <input type="text" id="descriptionInput" placeholder="e.g. Lunch at restaurant" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryInput">Category</label>
+                        <select id="categoryInput" required>
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amountInput">Amount (₹)</label>
+                        <input type="number" id="amountInput" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Add Expense</button>
+                        <button type="button" id="cancelEditBtn" class="btn btn-secondary btn-hidden">
+                            Cancel Edit
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="section summary-section">
+                <h2 class="section-title">Summary</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <p class="summary-label">Total Expenses</p>
+                        <p class="summary-value" id="totalAmount">₹0.00</p>
+                    </div>
+                    <div class="summary-card">
+                        <p class="summary-label">By Category</p>
+                        <ul id="categorySummary" class="category-summary">
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section filters-section">
+                <h2 class="section-title">Filters</h2>
+                <div class="filters-grid">
+                    <div class="form-group">
+                        <label for="filterCategory">Category</label>
+                        <select id="filterCategory">
+                            <option value="All">All</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filterFromDate">From Date</label>
+                        <input type="date" id="filterFromDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filterToDate">To Date</label>
+                        <input type="date" id="filterToDate">
+                    </div>
+                </div>
+                <p class="filters-note">
+                    * Summary and table below show expenses based on current filters.
+                </p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Expenses</h2>
+                <div class="table-container">
+                    <table class="expenses-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount (₹)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <p id="noDataMessage" class="no-data-message">No expenses added yet.</p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
